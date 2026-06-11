@@ -139,7 +139,7 @@ export class DaggerheartGMHUD extends HandlebarsApplicationMixin(ApplicationV2) 
       item.sheet?.render(true, { focus: true });
     } catch (err) {
       console.error("[GM HUD] Feature execution failed", err);
-      ui.notifications?.error("Feature execution failed (see console)");
+      ui.notifications?.error("특성 실행 실패 (콘솔 참조)");
     }
   }
 
@@ -149,7 +149,7 @@ export class DaggerheartGMHUD extends HandlebarsApplicationMixin(ApplicationV2) 
 
     const attack = actor.system?.attack;
     if (!attack) {
-      ui.notifications?.warn("No attack configured for this adversary");
+      ui.notifications?.warn("이 적대자에 설정된 공격이 없습니다");
       return;
     }
 
@@ -169,10 +169,10 @@ export class DaggerheartGMHUD extends HandlebarsApplicationMixin(ApplicationV2) 
       }
       
       // Fallback notification
-      ui.notifications?.info("Open the actor sheet to use this attack");
+      ui.notifications?.info("이 공격을 사용하려면 액터 시트를 여세요");
     } catch (err) {
       console.error("[GM HUD] Attack roll failed", err);
-      ui.notifications?.error("Attack roll failed (see console)");
+      ui.notifications?.error("공격 굴림 실패 (콘솔 참조)");
     }
   }
 
@@ -207,7 +207,7 @@ export class DaggerheartGMHUD extends HandlebarsApplicationMixin(ApplicationV2) 
       
     } catch (err) {
       console.error("[GM HUD] Reaction roll failed", err);
-      ui.notifications?.error("Reaction roll failed (see console)");
+      ui.notifications?.error("반응 굴림 실패 (콘솔 참조)");
     }
   }
 
@@ -260,7 +260,7 @@ export class DaggerheartGMHUD extends HandlebarsApplicationMixin(ApplicationV2) 
       ? `<span class="roll-mod-inline" style="font-family:'Cinzel',serif; font-size:20px; font-weight:700;">&nbsp;${mod > 0 ? "+" : "–"}&nbsp;${Math.abs(mod)}</span>`
       : "";
 
-    const attackName = atk.name ?? "Attack";
+    const attackName = atk.name ?? "공격";
     const headerLine = `${attackName}`;
     const img = atk.img || "icons/svg/sword.svg";
 
@@ -296,7 +296,7 @@ export class DaggerheartGMHUD extends HandlebarsApplicationMixin(ApplicationV2) 
         </div>
 
         <div class="dice-roll" data-action="expandRoll">
-          <div class="roll-part-header"><div><span>Formula</span></div></div>
+          <div class="roll-part-header"><div><span>공식</span></div></div>
           <div class="roll-part-content dice-result">
             <div class="dice-tooltip">
               <div class="wrapper">
@@ -425,7 +425,7 @@ export class DaggerheartGMHUD extends HandlebarsApplicationMixin(ApplicationV2) 
       if (toDelete.length) await canvas.scene.deleteEmbeddedDocuments("Region", toDelete);
     } catch (err) {
       console.error("[GM HUD] Region cleanup failed:", err);
-      ui.notifications?.error("Region cleanup failed (see console)");
+      ui.notifications?.error("영역 정리 실패 (콘솔 참조)");
     }
   }
 
@@ -440,7 +440,7 @@ export class DaggerheartGMHUD extends HandlebarsApplicationMixin(ApplicationV2) 
       if (toDelete.length) await canvas.scene.deleteEmbeddedDocuments("Region", toDelete);
     } catch (err) {
       console.error("[GM HUD] Full region cleanup failed:", err);
-      ui.notifications?.error("Region cleanup failed (see console)");
+      ui.notifications?.error("영역 정리 실패 (콘솔 참조)");
     }
   }
 
@@ -467,7 +467,7 @@ export class DaggerheartGMHUD extends HandlebarsApplicationMixin(ApplicationV2) 
       if (toDelete.length) await canvas.scene.deleteEmbeddedDocuments("Region", toDelete);
     } catch (err) {
       console.error("[GM HUD] Range region cleanup failed:", err);
-      ui.notifications?.error("Range region cleanup failed");
+      ui.notifications?.error("사거리 영역 정리 실패");
     }
   }
 
@@ -808,7 +808,7 @@ export class DaggerheartGMHUD extends HandlebarsApplicationMixin(ApplicationV2) 
       await sendItemToChat(item, this.actor);
     } catch (err) {
       console.error("[GM HUD] Send to chat failed", err);
-      ui.notifications?.error("Failed to send to chat");
+      ui.notifications?.error("채팅 전송 실패");
     }
   }
 
@@ -819,7 +819,7 @@ export class DaggerheartGMHUD extends HandlebarsApplicationMixin(ApplicationV2) 
 
     if (!actor) {
       return {
-        adversaryName: "No Actor",
+        adversaryName: "액터 없음",
         portrait: "icons/svg/mystery-man.svg",
         tier: 0,
         systemType: "Unknown",
@@ -836,7 +836,7 @@ export class DaggerheartGMHUD extends HandlebarsApplicationMixin(ApplicationV2) 
     const sys = actor.system ?? {};
     
     // Basic info
-    const adversaryName = actor.name ?? "Unnamed Adversary";
+    const adversaryName = actor.name ?? "이름 없는 적대자";
     
     // Portrait priority: token -> actor -> prototype -> default
     let portrait = "icons/svg/mystery-man.svg";
@@ -898,7 +898,7 @@ export class DaggerheartGMHUD extends HandlebarsApplicationMixin(ApplicationV2) 
 
       primaryAttack = {
         id: sys.attack._id || "primary",
-        name: sys.attack.name || "Attack",
+        name: sys.attack.name || "공격",
         img: sys.attack.img || "icons/svg/sword.svg",
         bonus: Number(sys.attack.roll?.bonus ?? 0),
         range: rangeKey,
@@ -919,7 +919,7 @@ export class DaggerheartGMHUD extends HandlebarsApplicationMixin(ApplicationV2) 
     // Experiences
     const experiences = Object.entries(sys.experiences || {}).map(([id, exp]) => ({
       id,
-      name: exp.name || "Unnamed Experience",
+      name: exp.name || "이름 없는 경험",
       value: Number(exp.value ?? 0),
       description: exp.description || ""
     }));
@@ -944,7 +944,7 @@ export class DaggerheartGMHUD extends HandlebarsApplicationMixin(ApplicationV2) 
         
         return {
           id: item.id,
-          name: item.name || "Unnamed Feature",
+          name: item.name || "이름 없는 특성",
           img: item.img || "icons/svg/aura.svg", 
           description: finalHTML,
           hasActions: hasActions,

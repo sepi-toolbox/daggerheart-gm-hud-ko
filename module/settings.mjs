@@ -94,13 +94,13 @@ export function registerGMHUDSettings() {
   
   // Theme Selector - CLIENT SCOPED (each user can choose their own theme)
   game.settings.register(MODULE_ID, SETTINGS.theme, {
-    name: "GM HUD Theme",
-    hint: "Choose the color theme for the GM HUD interface.",
+    name: "GM HUD 테마",
+    hint: "GM HUD 인터페이스의 색상 테마를 선택합니다.",
     scope: "world",
     config: true, // Always show, we'll filter in the settings menu render hook
     type: String,
     choices: {
-      "default": "Default",
+      "default": "기본",
       "shadowveil": "Shadowveil", 
       "ironclad": "Ironclad",
       "wildfire": "Wildfire",
@@ -115,8 +115,8 @@ export function registerGMHUDSettings() {
 
   // Custom Frame File Picker - WORLD SCOPED with GM restriction
   game.settings.register(MODULE_ID, SETTINGS.customFrame, {
-    name: "Custom Ring Frame",
-    hint: "Choose a custom ring frame image for the portrait and attack circles. Leave empty to use the default frame.",
+    name: "사용자 지정 링 프레임",
+    hint: "초상화와 공격 원에 사용할 사용자 지정 링 프레임 이미지를 선택합니다. 비워 두면 기본 프레임을 사용합니다.",
     scope: "world",
     config: true, // Always show, we'll filter in the settings menu render hook
     restricted: true, // Only GMs can modify this setting
@@ -133,8 +133,8 @@ export function registerGMHUDSettings() {
 
   // Ring Frame Scale - CLIENT SCOPED (each user can adjust their own scale)
   game.settings.register(MODULE_ID, SETTINGS.ringFrameScale, {
-    name: "Ring Frame Scale",
-    hint: "Adjust the size of the ring frame overlay. 0 is default size, negative values make it smaller, positive values make it larger.",
+    name: "링 프레임 크기",
+    hint: "링 프레임 오버레이의 크기를 조정합니다. 0은 기본 크기이며, 음수는 더 작게, 양수는 더 크게 만듭니다.",
     scope: "world",
     config: true, // Always show, we'll filter in the settings menu render hook
     type: Number,
@@ -151,8 +151,8 @@ export function registerGMHUDSettings() {
 
   // Disable Ring Frames - CLIENT SCOPED (each user can choose)
   game.settings.register(MODULE_ID, "disableRingFrames", {
-    name: "Disable Ring Frames",
-    hint: "Hide all ring frame overlays on portraits (useful if your tokens already have frames).",
+    name: "링 프레임 비활성화",
+    hint: "초상화의 모든 링 프레임 오버레이를 숨깁니다 (토큰에 이미 프레임이 있는 경우 유용).",
     scope: "world",
     config: true, // Always show, we'll filter in the settings menu render hook
     type: Boolean,
@@ -167,8 +167,8 @@ export function registerGMHUDSettings() {
 
   // Debug Mode - CLIENT SCOPED (each user can enable their own debug)
   game.settings.register(MODULE_ID, SETTINGS.debug, {
-    name: "Debug Mode",
-    hint: "Enable debug console messages for the GM HUD module.",
+    name: "디버그 모드",
+    hint: "GM HUD 모듈의 디버그 콘솔 메시지를 활성화합니다.",
     scope: "world",
     config: true, // Always show, we'll filter in the settings menu render hook
     type: Boolean,

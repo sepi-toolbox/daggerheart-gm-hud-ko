@@ -74,7 +74,7 @@ function createOrUpdateGMHUD(token = null) {
     debugLog("GM HUD created successfully");
   } catch (error) {
     console.error("[GM HUD] Failed to create HUD:", error);
-    ui.notifications?.error("Failed to create GM HUD (see console)");
+    ui.notifications?.error("GM HUD 생성 실패 (콘솔 참조)");
   }
 }
 

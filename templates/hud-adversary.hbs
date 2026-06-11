@@ -16,12 +16,12 @@
               data-action="roll-reaction"
               title="{{l 'DAGGERHEART.GENERAL.reactionRoll'}}">
           <i class="fa-solid fa-reply"></i>
-          {{!-- <span class="dgm-button-label">Reaction</span> --}}
+          {{!-- <span class="dgm-button-label">반응</span> --}}
         </div>
         
         {{!-- Portrait below --}}
         <div class="dgm-portrait-wrapper">
-          <div class="dgm-portrait" title="{{adversaryName}} - Tier {{tier}}">
+          <div class="dgm-portrait" title="{{adversaryName}} - 티어 {{tier}}">
             <img class="dgm-portrait-img" src="{{portrait}}" alt="{{adversaryName}}">
           </div>
         </div>
@@ -58,7 +58,7 @@
         {{!-- Difficulty Counter --}}
         <div class="dgm-count dgm-count--difficulty" title="{{l 'DAGGERHEART.GENERAL.difficulty'}}">
           <div class="label"><i class="fa-solid fa-shield"></i></div>
-          <div class="info" title="Difficulty">{{difficulty}}</div>
+          <div class="info" title="난이도">{{difficulty}}</div>
         </div>
       </div>
 
@@ -113,8 +113,8 @@
           </div>
         </div>
         {{else}}
-        <div class="dgm-attack" title="No attack available">
-          <img class="dgm-attack-icon" src="icons/svg/sword.svg" alt="No attack">
+        <div class="dgm-attack" title="사용 가능한 공격 없음">
+          <img class="dgm-attack-icon" src="icons/svg/sword.svg" alt="공격 없음">
           <div class="dgm-attack-info">
             <div class="dgm-attack-name">{{l 'DAGGERHEART.UI.Notifications.attackIsMissing'}}</div>
           </div>
@@ -127,7 +127,7 @@
     {{!-- =============== BOTTOM ROW =============== --}}
     {{!-- DAMAGE THRESHOLDS SECTION (Red - Bottom) --}}
     <div class="dgm-section dgm-section--thresholds">
-      <div class="dgm-thresholds" aria-label="Damage thresholds">
+      <div class="dgm-thresholds" aria-label="피해 한계치">
         <span class="dgm-threshold-chip">{{l 'DAGGERHEART.GENERAL.Damage.minor'}}</span>
         <span class="dgm-threshold-val">{{thresholds.major}}</span>
         <span class="dgm-threshold-chip">{{l 'DAGGERHEART.GENERAL.Damage.major'}}</span>
@@ -144,7 +144,7 @@
          class="dgm-panel dgm-panel--features" 
          data-panel="features" 
          role="dialog" 
-         aria-label="Adversary Features">
+         aria-label="적대자 특성">
       
       {{!-- Panel Header --}}
       <div class="dgm-header">
@@ -189,22 +189,22 @@
           <div class="dgm-filter-buttons">
             <button class="dgm-filter-btn" 
                     data-action="expand-all" 
-                    title="Expand all features">
+                    title="모든 특성 펼치기">
               <i class="fa-solid fa-expand-arrows-alt"></i>
             </button>
             <button class="dgm-filter-btn" 
                     data-action="expand-actions" 
-                    title="Expand features with actions">
+                    title="행동이 있는 특성 펼치기">
               <i class="fa-solid fa-bolt"></i>
             </button>
             <button class="dgm-filter-btn" 
                     data-action="expand-passive" 
-                    title="Expand passive features">
+                    title="지속 특성 펼치기">
               <i class="fa-solid fa-book"></i>
             </button>
             <button class="dgm-filter-btn" 
                     data-action="collapse-all" 
-                    title="Collapse all features">
+                    title="모든 특성 접기">
               <i class="fa-solid fa-compress-arrows-alt"></i>
             </button>
           </div>
@@ -275,7 +275,7 @@
         class="dgm-panel dgm-panel--range" 
         data-panel="range" 
         role="dialog" 
-        aria-label="Range Template Options">
+        aria-label="사거리 템플릿 옵션">
       
       {{!-- Panel Header --}}
       <div class="dgm-header">
@@ -296,9 +296,9 @@
             tabindex="0"
             data-action="create-range-template"
             data-range="{{primaryAttack.range}}"
-            title="Create {{primaryAttack.rangeName}} range template">
+            title="{{primaryAttack.rangeName}} 사거리 템플릿 생성">
           <i class="fa-solid fa-bullseye"></i>
-          <span>Create {{primaryAttack.rangeName}} template</span>
+          <span>{{primaryAttack.rangeName}} 템플릿 생성</span>
         </div>
         {{/unless}}
         {{/unless}}
@@ -308,18 +308,18 @@
             role="button"
             tabindex="0"
             data-action="cleanup-templates"
-            title="Clear templates for this token">
+            title="이 토큰의 템플릿 지우기">
           <i class="fa-solid fa-broom"></i>
-          <span>Clear template</span>
+          <span>템플릿 지우기</span>
         </div>
         
         <div class="dgm-range-action dgm-roll"
             role="button"
             tabindex="0"
             data-action="cleanup-all-templates"
-            title="Clear all range templates in scene">
+            title="장면의 모든 사거리 템플릿 지우기">
           <i class="fa-solid fa-trash-can"></i>
-          <span>Clear all range templates</span>
+          <span>모든 사거리 템플릿 지우기</span>
         </div>
 
         {{!-- Toggle Fill Action --}}
@@ -327,9 +327,9 @@
             role="button"
             tabindex="0"
             data-action="toggle-fill"
-            title="Toggle template fill color">
+            title="템플릿 채우기 색상 전환">
           <i class="fa-solid fa-palette"></i>
-          <span>Toggle fill</span>
+          <span>채우기 전환</span>
         </div>
 
       </div>
